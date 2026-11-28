@@ -1,0 +1,17 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -r requirements.txt
+      - run: pytest -q
+      - run: python -m netentropy sample-pcap samples/sample.pcap && python -m netentropy pcap samples/sample.pcap --out /tmp/out
+      - run: python -m netentropy structured --n 300 --out /tmp/out2
