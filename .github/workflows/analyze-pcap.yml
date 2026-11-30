@@ -1,0 +1,26 @@
+name: analyze-pcap
+on:
+  workflow_dispatch:
+    inputs:
+      pcap:
+        description: "Đường dẫn file pcap trong repo"
+        default: "pcaps/app.pcap"
+        required: true
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Phân tích pcap
+        env:
+          PCAP: ${{ inputs.pcap }}
+        run: python -m netentropy pcap "$PCAP" --out out/app --plots
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ket-qua-phan-tich-pcap
+          path: out/
+          retention-days: 30
