@@ -6,3 +6,4 @@ __pycache__/
 # capture thật có thể chứa dữ liệu nhạy cảm – không commit
 captures/
 *.pcapng
+out/
